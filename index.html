@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Remmy Score Tracker</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 0 1rem;
+    max-width: 600px;
+    margin: auto;
+  }
+  nav a {
+    margin: 0 .5rem;
+    cursor: pointer;
+    color: blue;
+    text-decoration: underline;
+  }
+  section {
+    margin-top: 2rem;
+  }
+  label, input, select {
+    margin: .25rem 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: .5rem;
+    text-align: center;
+  }
+  #modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right:0; bottom:0;
+    background: rgba(0,0,0,0.3);
+    justify-content: center;
+    align-items: center;
+  }
+  #modalContent {
+    background: white;
+    padding: 1rem;
+    border-radius: 5px;
+    max-width: 300px;
+  }
+  button {
+    margin: .5rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#newgame">New Game</a>
+  <a href="#lastgame">Last Game</a>
+  <a href="#leaderboard">Leaderboard</a>
+</nav>
+
+<section id="newgame">
+  <h2>New Game</h2>
+  <div id="newgameSetup">
+    <label for="playerCount">Number of players:</label>
+    <select id="playerCount" required>
+      <option value="">Select</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </select>
+    <div id="playerInputs"></div>
+    <button id="startGameBtn" disabled>Start Game</button>
+  </div>
+
+  <div id="roundEntry" style="display:none;">
+    <h3>Enter Round Scores</h3>
+    <form id="roundForm">
+      <div id="scoreInputs"></div>
+      <label>Atu Player:</label>
+      <div id="atuSelection"></div>
+      <label><input type="checkbox" id="jocDublu"> Joc Dublu (Double Points)</label>
+      <br/>
+      <button type="submit">Submit Round</button>
+    </form>
+  </div>
+</section>
+
+<section id="lastgame">
+  <h2>Last Game</h2>
+  <div id="lastGameContent">No finished game yet.</div>
+</section>
+
+<section id="leaderboard">
+  <h2>Leaderboard</h2>
+  <div id="leaderboardContent">Loading...</div>
+</section>
+
+<!-- Modal -->
+<div id="modal">
+  <div id="modalContent">
+    <p>Round saved. What do you want to do next?</p>
+    <button id="newRoundBtn">Begin New Round</button>
+    <button id="finishGameBtn">Finish Game</button>
+  </div>
+</div>
+
+<script>
+(async function () {
+  const apiBase = 'http://localhost:3018/api'; // Adjust if backend hosted differently
+
+  // Globals to hold current game state
+  let currentGame = null; // { players: [names], rounds: [{ player, score, atu, date }] }
+  let players = [];
+
+  // UI elements
+  const playerCountSelect = document.getElementById('playerCount');
+  const playerInputsDiv = document.getElementById('playerInputs');
+  const startGameBtn = document.getElementById('startGameBtn');
+  const roundEntryDiv = document.getElementById('roundEntry');
+  const scoreInputsDiv = document.getElementById('scoreInputs');
+  const atuSelectionDiv = document.getElementById('atuSelection');
+  const jocDubluCheckbox = document.getElementById('jocDublu');
+  const roundForm = document.getElementById('roundForm');
+
+  const modal = document.getElementById('modal');
+  const newRoundBtn = document.getElementById('newRoundBtn');
+  const finishGameBtn = document.getElementById('finishGameBtn');
+
+  const lastGameContent = document.getElementById('lastGameContent');
+  const leaderboardContent = document.getElementById('leaderboardContent');
+
+  // Dynamically create player name inputs
+  playerCountSelect.addEventListener('change', () => {
+    const count = parseInt(playerCountSelect.value);
+    playerInputsDiv.innerHTML = '';
+    startGameBtn.disabled = true;
+    if ([2,3,4].includes(count)) {
+      for (let i=0; i<count; i++) {
+        const lbl = document.createElement('label');
+        lbl.textContent = `Player ${i+1} name: `;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.required = true;
+        inp.id = `playerName${i}`;
+        inp.placeholder = `Player ${i+1}`;
+        inp.addEventListener('input', checkPlayerNames);
+        lbl.appendChild(inp);
+        playerInputsDiv.appendChild(lbl);
+        playerInputsDiv.appendChild(document.createElement('br'));
+      }
+    }
+  });
+
+  function checkPlayerNames() {
+    const inputs = playerInputsDiv.querySelectorAll('input[type="text"]');
+    const allFilled = Array.from(inputs).every(i => i.value.trim().length > 0);
+    startGameBtn.disabled = !allFilled;
+  }
+
+  // Start a new game
+  startGameBtn.addEventListener('click', () => {
+    const inputs = playerInputsDiv.querySelectorAll('input[type="text"]');
+    players = Array.from(inputs).map(i => i.value.trim());
+    currentGame = {
+      players,
+      rounds: []
+    };
+    startGameBtn.disabled = true;
+    playerCountSelect.disabled = true;
+    document.getElementById('newgameSetup').style.display = 'none';
+    roundEntryDiv.style.display = 'block';
+    buildRoundInputs();
+  });
+
+  // Build score inputs and atu selection dynamically for round entry
+  function buildRoundInputs() {
+    scoreInputsDiv.innerHTML = '';
+    atuSelectionDiv.innerHTML = '';
+    players.forEach((p, i) => {
+      // Score input
+      const lbl = document.createElement('label');
+      lbl.textContent = `${p} score: `;
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.name = `score_${i}`;
+      inp.required = true;
+      inp.min = 0;
+      inp.value = 0;
+      lbl.appendChild(inp);
+      scoreInputsDiv.appendChild(lbl);
+      scoreInputsDiv.appendChild(document.createElement('br'));
+
+      // Atu radio
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'atuPlayer';
+      radio.value = p;
+      if (i === 0) radio.checked = true;
+      const rlabel = document.createElement('label');
+      rlabel.textContent = p;
+      rlabel.prepend(radio);
+      atuSelectionDiv.appendChild(rlabel);
+      atuSelectionDiv.appendChild(document.createElement('br'));
+    });
+  }
+
+  // Handle round form submit
+  roundForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Gather scores and conditions
+    const formData = new FormData(roundForm);
+    const scores = [];
+    let atuPlayer = formData.get('atuPlayer');
+    const jocDublu = jocDubluCheckbox.checked;
+
+    for (let i=0; i<players.length; i++) {
+      let score = parseInt(formData.get(`score_${i}`));
+      if (jocDublu) score *= 2;
+      scores.push({
+        player: players[i],
+        score,
+        atu: players[i] === atuPlayer ? 'Y' : 'N',
+        date: (new Date()).toLocaleDateString('en-GB') // DD-MM-YYYY
+      });
+    }
+
+    // Append round scores to current game rounds
+    currentGame.rounds.push(scores);
+
+    // Send round scores to backend API (flatten array)
+    try {
+      const flatRounds = scores;
+      const res = await fetch(`${apiBase}/round`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rounds: flatRounds })
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error('Save failed');
+    } catch (err) {
+      alert('Failed to save round scores. Please try again.');
+      return;
+    }
+
+    // Show modal for next action
+    modal.style.display = 'flex';
+  });
+
+  // New round button in modal
+  newRoundBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    roundForm.reset();
+    jocDubluCheckbox.checked = false;
+  });
+
+  // Finish game button in modal
+  finishGameBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    showLastGame();
+    leaderboardContent.innerHTML = 'Loading...';
+    loadLeaderboard();
+    // Reset new game UI
+    document.getElementById('newgameSetup').style.display = 'block';
+    roundEntryDiv.style.display = 'none';
+    playerCountSelect.disabled = false;
+    startGameBtn.disabled = true;
+    playerInputsDiv.innerHTML = '';
+    playerCountSelect.value = "";
+    currentGame = null;
+    players = [];
+  });
+
+  // Display last game rounds and scores
+  function showLastGame() {
+    if (!currentGame || currentGame.rounds.length === 0) {
+      lastGameContent.textContent = 'No finished game yet.';
+      return;
+    }
+    const roundsHtml = currentGame.rounds.map((roundScores, idx) => {
+      const roundRows = roundScores.map(rs =>
+        `<tr>
+          <td>${rs.player}</td>
+          <td>${rs.score}</td>
+          <td>${rs.atu}</td>
+          <td>${rs.date}</td>
+        </tr>`
+      ).join('');
+      return `<h4>Round ${idx+1}</h4><table>
+      <thead><tr><th>Player</th><th>Score</th><th>Atu</th><th>Date</th></tr></thead><tbody>${roundRows}</tbody></table>`;
+    }).join('');
+    lastGameContent.innerHTML = roundsHtml;
+  }
+
+  // Load and aggregate leaderboard data from backend
+  async function loadLeaderboard() {
+    try {
+      const res = await fetch(`${apiBase}/leaderboard`);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error('Invalid leaderboard data');
+
+      // Aggregate total scores by player
+      const totals = {};
+      data.forEach(entry => {
+        if (!totals[entry.player]) totals[entry.player] = 0;
+        totals[entry.player] += entry.score;
+      });
+
+      // Sort by total scores descending
+      const sorted = Object.entries(totals).sort((a,b) => b[1] - a[1]);
+
+      if (sorted.length === 0) {
+        leaderboardContent.textContent = 'No data available.';
+        return;
+      }
+
+      let html = '<table><thead><tr><th>Player</th><th>Total Score</th></tr></thead><tbody>';
+      sorted.forEach(([player, score]) => {
+        html += `<tr><td>${player}</td><td>${score}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      leaderboardContent.innerHTML = html;
+
+    } catch (e) {
+      leaderboardContent.textContent = 'Failed to load leaderboard.';
+    }
+  }
+
+  // Initialize leaderboard on page load
+  loadLeaderboard();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+[
+  {
+    "player": "Tati",
+    "score": 100,
+    "atu": "Y",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Cate",
+    "score": 120,
+    "atu": "N",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Tati",
+    "score": 200,
+    "atu": "N",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Cate",
+    "score": 2400,
+    "atu": "N",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Filip",
+    "score": -100,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Mami",
+    "score": -205,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Vlad",
+    "score": 120,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Cate",
+    "score": 130,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "tati",
+    "score": 10,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Cate",
+    "score": 20,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "tati",
+    "score": 0,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "mami",
+    "score": 0,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "tati",
+    "score": 0,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "mami",
+    "score": 0,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Vlad",
+    "score": -100,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Cate",
+    "score": 230,
+    "atu": "-",
+    "date": "31/10/2025"
+  },
+  {
+    "player": "Cate",
+    "score": 1000,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "b6fb8b8e-6886-477d-9412-9ad682b374f4",
+    "ts": "2025-10-31T18:40:48.292Z"
+  },
+  {
+    "player": "Filip",
+    "score": 340,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "b6fb8b8e-6886-477d-9412-9ad682b374f4",
+    "ts": "2025-10-31T18:40:48.292Z"
+  },
+  {
+    "player": "tati",
+    "score": -200,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "bef31ebb-b64a-4097-b091-11fc902d0e27",
+    "ts": "2025-10-31T19:06:09.317Z"
+  },
+  {
+    "player": "Mami",
+    "score": 450,
+    "atu": "Y",
+    "date": "2025-10-31",
+    "roundId": "bef31ebb-b64a-4097-b091-11fc902d0e27",
+    "ts": "2025-10-31T19:06:09.317Z"
+  },
+  {
+    "player": "Cate",
+    "score": 300,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "8040fe95-9336-4288-a473-a78b211016c3",
+    "ts": "2025-10-31T19:15:54.597Z"
+  },
+  {
+    "player": "Mami",
+    "score": -450,
+    "atu": "Y",
+    "date": "2025-10-31",
+    "roundId": "8040fe95-9336-4288-a473-a78b211016c3",
+    "ts": "2025-10-31T19:15:54.597Z"
+  },
+  {
+    "player": "Filip",
+    "score": 600,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "8040fe95-9336-4288-a473-a78b211016c3",
+    "ts": "2025-10-31T19:15:54.597Z"
+  },
+  {
+    "player": "Tati",
+    "score": -200,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "8040fe95-9336-4288-a473-a78b211016c3",
+    "ts": "2025-10-31T19:15:54.597Z"
+  },
+  {
+    "player": "Cate",
+    "score": 0,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "d389420c-a5c1-4a40-b6d9-bfaa3a6de688",
+    "ts": "2025-10-31T19:16:09.183Z"
+  },
+  {
+    "player": "Mami",
+    "score": 0,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "d389420c-a5c1-4a40-b6d9-bfaa3a6de688",
+    "ts": "2025-10-31T19:16:09.183Z"
+  },
+  {
+    "player": "Filip",
+    "score": 0,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "d389420c-a5c1-4a40-b6d9-bfaa3a6de688",
+    "ts": "2025-10-31T19:16:09.183Z"
+  },
+  {
+    "player": "Tati",
+    "score": 0,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "d389420c-a5c1-4a40-b6d9-bfaa3a6de688",
+    "ts": "2025-10-31T19:16:09.183Z"
+  },
+  {
+    "player": "Filip",
+    "score": 100,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "ec1340c5-793b-4472-982b-41af88922ebe",
+    "ts": "2025-10-31T19:37:07.568Z"
+  },
+  {
+    "player": "Mami",
+    "score": 95,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "ec1340c5-793b-4472-982b-41af88922ebe",
+    "ts": "2025-10-31T19:37:07.568Z"
+  },
+  {
+    "player": "Cate",
+    "score": 120,
+    "atu": "Y",
+    "date": "2025-10-31",
+    "roundId": "ec1340c5-793b-4472-982b-41af88922ebe",
+    "ts": "2025-10-31T19:37:07.568Z"
+  },
+  {
+    "player": "Vlad",
+    "score": 440,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "ec1340c5-793b-4472-982b-41af88922ebe",
+    "ts": "2025-10-31T19:37:07.568Z"
+  },
+  {
+    "player": "Filip",
+    "score": 240,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "ca2ff009-6d77-49a8-a156-8a8923885634",
+    "ts": "2025-10-31T19:52:08.179Z"
+  },
+  {
+    "player": "Mami",
+    "score": 75,
+    "atu": "Y",
+    "date": "2025-10-31",
+    "roundId": "ca2ff009-6d77-49a8-a156-8a8923885634",
+    "ts": "2025-10-31T19:52:08.179Z"
+  },
+  {
+    "player": "Cate",
+    "score": -100,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "ca2ff009-6d77-49a8-a156-8a8923885634",
+    "ts": "2025-10-31T19:52:08.179Z"
+  },
+  {
+    "player": "Vlad",
+    "score": 235,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "ca2ff009-6d77-49a8-a156-8a8923885634",
+    "ts": "2025-10-31T19:52:08.179Z"
+  },
+  {
+    "player": "Filip",
+    "score": 90,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "d4759bb4-d650-4162-9108-a370cb9ca6be",
+    "ts": "2025-10-31T20:07:58.433Z"
+  },
+  {
+    "player": "Mami",
+    "score": 130,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "d4759bb4-d650-4162-9108-a370cb9ca6be",
+    "ts": "2025-10-31T20:07:58.433Z"
+  },
+  {
+    "player": "Cate",
+    "score": -50,
+    "atu": "Y",
+    "date": "2025-10-31",
+    "roundId": "d4759bb4-d650-4162-9108-a370cb9ca6be",
+    "ts": "2025-10-31T20:07:58.433Z"
+  },
+  {
+    "player": "Vlad",
+    "score": 190,
+    "atu": "N",
+    "date": "2025-10-31",
+    "roundId": "d4759bb4-d650-4162-9108-a370cb9ca6be",
+    "ts": "2025-10-31T20:07:58.433Z"
+  },
+  {
+    "player": "Filip",
+    "score": 370,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "9a4e69d5-c40f-4125-b951-5334f3790af3",
+    "ts": "2025-10-31T20:16:59.113Z"
+  },
+  {
+    "player": "Mami",
+    "score": -100,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "9a4e69d5-c40f-4125-b951-5334f3790af3",
+    "ts": "2025-10-31T20:16:59.113Z"
+  },
+  {
+    "player": "Cate",
+    "score": -100,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "9a4e69d5-c40f-4125-b951-5334f3790af3",
+    "ts": "2025-10-31T20:16:59.113Z"
+  },
+  {
+    "player": "Vlad",
+    "score": 65,
+    "atu": "-",
+    "date": "2025-10-31",
+    "roundId": "9a4e69d5-c40f-4125-b951-5334f3790af3",
+    "ts": "2025-10-31T20:16:59.113Z"
+  }
+]

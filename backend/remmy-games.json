@@ -1,0 +1,412 @@
+[
+  {
+    "gameId": "b9f3f936-bcfd-4dad-876e-a8e6fd809247",
+    "ts": "2025-12-13T20:19:08.257Z",
+    "date": "2025-12-13",
+    "players": [
+      "Cate",
+      "Cri",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cate",
+        "total": 555
+      },
+      {
+        "player": "Cri",
+        "total": 430
+      },
+      {
+        "player": "Vlad",
+        "total": 170
+      }
+    ],
+    "roundsCount": 3
+  },
+  {
+    "gameId": "03822b46-26f9-481f-a686-84b6515b0380",
+    "ts": "2025-12-07T16:34:02.682Z",
+    "date": "2025-12-07",
+    "players": [
+      "Cri",
+      "Filip",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cri",
+        "total": 805
+      },
+      {
+        "player": "Filip",
+        "total": 525
+      },
+      {
+        "player": "Vlad",
+        "total": 515
+      }
+    ],
+    "roundsCount": 3
+  },
+  {
+    "gameId": "a284643d-2d31-4ee9-b976-c3e2b1a28db5",
+    "ts": "2025-12-05T20:43:57.424Z",
+    "date": "2025-12-05",
+    "players": [
+      "Vlad",
+      "Filip",
+      "Cate",
+      "Cri"
+    ],
+    "totals": [
+      {
+        "player": "Vlad",
+        "total": 285
+      },
+      {
+        "player": "Filip",
+        "total": 1080
+      },
+      {
+        "player": "Cate",
+        "total": 1075
+      },
+      {
+        "player": "Cri",
+        "total": 825
+      }
+    ],
+    "roundsCount": 5
+  },
+  {
+    "gameId": "d50c6443-b367-4edc-b5f0-67061d2d55ea",
+    "ts": "2025-11-30T21:24:14.615Z",
+    "date": "2025-11-30",
+    "players": [
+      "Cate",
+      "Cri",
+      "Filip",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cate",
+        "total": 845
+      },
+      {
+        "player": "Cri",
+        "total": 830
+      },
+      {
+        "player": "Filip",
+        "total": 830
+      },
+      {
+        "player": "Vlad",
+        "total": 935
+      }
+    ],
+    "roundsCount": 4
+  },
+  {
+    "gameId": "2c2bbc60-81f9-4dd7-b0df-322b1a3e2f82",
+    "ts": "2025-11-29T22:01:54.601Z",
+    "date": "2025-11-29",
+    "players": [
+      "Cri",
+      "Cate",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cri",
+        "total": 735
+      },
+      {
+        "player": "Cate",
+        "total": 140
+      },
+      {
+        "player": "Vlad",
+        "total": 745
+      }
+    ],
+    "roundsCount": 5
+  },
+  {
+    "gameId": "ad0a4f31-84c3-47c3-952b-e5bb67e2ba1c",
+    "ts": "2025-11-28T20:17:35.515Z",
+    "date": "2025-11-28",
+    "players": [
+      "Cri",
+      "Cate",
+      "Vlad",
+      "Filip"
+    ],
+    "totals": [
+      {
+        "player": "Cri",
+        "total": 420
+      },
+      {
+        "player": "Cate",
+        "total": 580
+      },
+      {
+        "player": "Vlad",
+        "total": 360
+      },
+      {
+        "player": "Filip",
+        "total": 580
+      }
+    ],
+    "roundsCount": 4
+  },
+  {
+    "gameId": "fa86fec3-6474-4ba5-8318-2f7278342add",
+    "ts": "2025-11-16T21:10:29.503Z",
+    "date": "2025-11-16",
+    "players": [
+      "Vlad",
+      "Filip",
+      "Cate",
+      "Cri"
+    ],
+    "totals": [
+      {
+        "player": "Vlad",
+        "total": 535
+      },
+      {
+        "player": "Filip",
+        "total": 80
+      },
+      {
+        "player": "Cate",
+        "total": 440
+      },
+      {
+        "player": "Cri",
+        "total": 140
+      }
+    ],
+    "roundsCount": 3
+  },
+  {
+    "gameId": "7c58e0e2-c694-411a-9a42-e38628535511",
+    "ts": "2025-11-13T20:38:30.658Z",
+    "date": "2025-11-13",
+    "players": [
+      "Cri",
+      "Cate",
+      "Filip",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cri",
+        "total": 420
+      },
+      {
+        "player": "Cate",
+        "total": 240
+      },
+      {
+        "player": "Filip",
+        "total": 905
+      },
+      {
+        "player": "Vlad",
+        "total": 410
+      }
+    ],
+    "roundsCount": 4
+  },
+  {
+    "gameId": "1025b23f-242a-46fd-9eb3-1e93b8b6614f",
+    "ts": "2025-11-12T21:28:14.582Z",
+    "date": "2025-11-12",
+    "players": [
+      "Cate",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cate",
+        "total": 955
+      },
+      {
+        "player": "Vlad",
+        "total": 1215
+      }
+    ],
+    "roundsCount": 6
+  },
+  {
+    "gameId": "b90cce28-13dd-4026-bbaa-d8354b475128",
+    "ts": "2025-11-10T21:04:05.985Z",
+    "date": "2025-11-10",
+    "players": [
+      "Cri",
+      "Cate",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cri",
+        "total": 585
+      },
+      {
+        "player": "Cate",
+        "total": 365
+      },
+      {
+        "player": "Vlad",
+        "total": 1300
+      }
+    ],
+    "roundsCount": 5
+  },
+  {
+    "gameId": "d7f8a71d-a9f6-427c-888e-5496e5f7be0b",
+    "ts": "2025-11-09T20:50:12.986Z",
+    "date": "2025-11-09",
+    "players": [
+      "Vlad",
+      "Cri",
+      "Cate"
+    ],
+    "totals": [
+      {
+        "player": "Vlad",
+        "total": 1090
+      },
+      {
+        "player": "Cri",
+        "total": 1070
+      },
+      {
+        "player": "Cate",
+        "total": 915
+      }
+    ],
+    "roundsCount": 9
+  },
+  {
+    "gameId": "590f2435-cd50-4d16-a91f-ccac8a807373",
+    "ts": "2025-11-08T22:32:10.735Z",
+    "date": "2025-11-08",
+    "players": [
+      "Filip",
+      "Cate",
+      "Cri",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Filip",
+        "total": 415
+      },
+      {
+        "player": "Cate",
+        "total": 1320
+      },
+      {
+        "player": "Cri",
+        "total": 745
+      },
+      {
+        "player": "Vlad",
+        "total": 55
+      }
+    ],
+    "roundsCount": 4
+  },
+  {
+    "gameId": "a44fc9a0-4bbe-4f4b-b818-d2bd16f39747",
+    "ts": "2025-11-06T20:35:25.566Z",
+    "date": "2025-11-06",
+    "players": [
+      "Cate",
+      "Cri",
+      "Filip",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cate",
+        "total": -220
+      },
+      {
+        "player": "Cri",
+        "total": 880
+      },
+      {
+        "player": "Filip",
+        "total": 70
+      },
+      {
+        "player": "Vlad",
+        "total": 555
+      }
+    ],
+    "roundsCount": 4
+  },
+  {
+    "gameId": "ba84bc83-f3f9-4a03-bdd6-907837f50836",
+    "ts": "2025-11-02T22:13:47.107Z",
+    "date": "2025-11-02",
+    "players": [
+      "Filip",
+      "Cri",
+      "Cate",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Filip",
+        "total": 855
+      },
+      {
+        "player": "Cri",
+        "total": 360
+      },
+      {
+        "player": "Cate",
+        "total": 670
+      },
+      {
+        "player": "Vlad",
+        "total": -100
+      }
+    ],
+    "roundsCount": 4
+  },
+  {
+    "gameId": "38be4292-1e57-43ad-8f1f-6c0ddadf6616",
+    "ts": "2025-11-02T21:19:24.825Z",
+    "date": "2025-11-02",
+    "players": [
+      "Cate",
+      "Cri",
+      "Vlad"
+    ],
+    "totals": [
+      {
+        "player": "Cate",
+        "total": 535
+      },
+      {
+        "player": "Cri",
+        "total": 480
+      },
+      {
+        "player": "Vlad",
+        "total": 330
+      }
+    ],
+    "roundsCount": 4
+  }
+]

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rummy Score Tracker</title>
+<style>
+  :root { --bg:#000; --text:#50FFD6; --accent:#50FFD6; --border:#111;
+          --glow:0 0 10px rgba(80,255,214,.8), 0 0 20px rgba(80,255,214,.3); }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',Arial,sans-serif;
+         padding:0 1rem; max-width:900px; margin:auto; text-shadow:0 0 5px rgba(80,255,214,.3); }
+  nav { text-align:center; margin-top:1rem; }
+  nav a { margin:0 .5rem; color:var(--accent); font-weight:bold; text-decoration:none; text-shadow:var(--glow); transition:.3s; }
+  nav a:hover { color:#000; background:var(--accent); padding:.2rem .5rem; border-radius:4px; box-shadow:var(--glow); }
+  section { margin-top:2rem; border:1px solid var(--accent); border-radius:10px; padding:1rem;
+            background:radial-gradient(circle at top left,#020202 0%,#000 80%); box-shadow:0 0 20px rgba(80,255,214,.1); }
+  label,input,select { margin:.25rem 0; color:var(--text); }
+  input,select,button { background:#0a0a0a; color:var(--text); border:1px solid var(--accent); border-radius:6px; padding:.3rem .5rem;
+                        box-shadow:inset 0 0 10px rgba(80,255,214,.2); transition:.25s; }
+  input:focus,select:focus,button:focus { outline:none; box-shadow:var(--glow); }
+  input[type="radio"],input[type="checkbox"] { accent-color:var(--accent); transform:scale(1.1); }
+  button { cursor:pointer; text-transform:uppercase; font-weight:bold; }
+  button:hover { background:var(--accent); color:#000; box-shadow:var(--glow); }
+  .score-row { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .score-row label { min-width:120px; }
+  .score-input { width:90px; }
+  .mini-btn { padding:.3rem .6rem; line-height:1; }
+  .row-between { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .danger { border-color:#ff4d4d; color:#ff8080; }
+  .danger:hover { background:#ff4d4d; color:#000; box-shadow:0 0 12px rgba(255,77,77,.8); }
+  table { width:100%; border-collapse:collapse; margin-top:1rem; border:1px solid var(--accent);
+          box-shadow:0 0 20px rgba(80,255,214,.2); border-radius:8px; overflow:hidden; }
+  th,td { border:1px solid #0f0f0f; padding:.6rem; text-align:center; }
+  th { background:#0f0f0f; color:var(--accent); text-shadow:0 0 10px rgba(80,255,214,.8); }
+  tr:hover { background-color:rgba(80,255,214,.1); }
+  #modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); justify-content:center; align-items:center; backdrop-filter:blur(6px); }
+  #modalContent { background:linear-gradient(145deg,#050505,#0f0f0f); border:1px solid var(--accent); color:var(--text);
+                  padding:1.2rem; border-radius:10px; text-align:center; box-shadow:var(--glow); animation:pulse 3s infinite ease-in-out;
+                  max-width:320px; }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 10px rgba(80,255,214,.6); } 50% { box-shadow:0 0 25px rgba(80,255,214,.9); } }
+  small.muted { color:#aaa; font-weight:normal; }
+  h2,h3 { color:var(--accent); }
+  h3.date-header { margin-bottom:.25rem; color:var(--accent); text-shadow:var(--glow); }
+  h4.round-header { margin:.5rem 0 .25rem 0; color:var(--text); text-shadow:0 0 5px rgba(80,255,214,.4); }
+  ::selection { background:var(--accent); color:#000; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#newgame">New Game</a>
+  <a href="#lastgame">Last Game</a>
+  <a href="#leaderboard">Leaderboard</a>
+</nav>
+
+<section id="newgame">
+  <h2>New Game</h2>
+  <div id="newgameSetup">
+    <label for="playerCount">Number of players:</label>
+    <select id="playerCount" required>
+      <option value="">Select</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </select>
+    <div id="playerInputs"></div>
+    <button id="startGameBtn" disabled>Start Game</button>
+  </div>
+
+  <div id="roundEntry" style="display:none;">
+    <h3>Enter Round Scores</h3>
+    <form id="roundForm">
+      <div id="scoreInputs"></div>
+      <label>Atu Player:</label>
+      <div id="atuSelection"></div>
+      <label><input type="checkbox" id="jocDublu"> Joc Dublu (Double Points)</label>
+      <br/>
+      <button type="submit">Submit Round</button>
+    </form>
+  </div>
+</section>
+
+<section id="lastgame">
+  <h2>Last Game</h2>
+  <div id="lastGameContent">No finished game yet.</div>
+</section>
+
+<section id="leaderboard">
+  <div class="row-between">
+    <h2>Leaderboard</h2>
+    <button id="clearLeaderboardBtn" class="danger" title="Clear all saved games">Clear Leaderboard</button>
+  </div>
+
+  <!-- All-time totals block appears first -->
+  <div id="aggregateBlock">
+    <h3>All-time Totals</h3>
+    <div id="aggregateContent">Loading...</div>
+  </div>
+
+  <!-- Then the per-game history (grouped by date) -->
+  <h2 style="margin-top:1.5rem;">Games History</h2>
+  <div id="leaderboardContent">Loading...</div>
+</section>
+
+<!-- Modal -->
+<div id="modal">
+  <div id="modalContent">
+    <p>Round saved. What do you want to do next?</p>
+    <button id="newRoundBtn">Begin New Round</button>
+    <button id="finishGameBtn">Finish Game</button>
+  </div>
+</div>
+
+<script>
+(async function () {
+  const apiBase = '/api';
+
+  // In-memory game state
+  let currentGame = null; // { players: [], rounds: [ [ {player, score, atu}... ] ] }
+  let players = [];
+
+  // UI refs
+  const playerCountSelect = document.getElementById('playerCount');
+  const playerInputsDiv = document.getElementById('playerInputs');
+  const startGameBtn = document.getElementById('startGameBtn');
+  const roundEntryDiv = document.getElementById('roundEntry');
+  const scoreInputsDiv = document.getElementById('scoreInputs');
+  const atuSelectionDiv = document.getElementById('atuSelection');
+  const jocDubluCheckbox = document.getElementById('jocDublu');
+  const roundForm = document.getElementById('roundForm');
+
+  const modal = document.getElementById('modal');
+  const newRoundBtn = document.getElementById('newRoundBtn');
+  const finishGameBtn = document.getElementById('finishGameBtn');
+
+  const lastGameContent = document.getElementById('lastGameContent');
+  const leaderboardContent = document.getElementById('leaderboardContent');
+  const aggregateContent = document.getElementById('aggregateContent');
+  const clearLeaderboardBtn = document.getElementById('clearLeaderboardBtn');
+
+  // Setup players
+  playerCountSelect.addEventListener('change', () => {
+    const count = parseInt(playerCountSelect.value);
+    playerInputsDiv.innerHTML = '';
+    startGameBtn.disabled = true;
+    if ([2,3,4].includes(count)) {
+      for (let i=0; i<count; i++) {
+        const lbl = document.createElement('label');
+        lbl.textContent = `Player ${i+1} name: `;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.required = true;
+        inp.id = `playerName${i}`;
+        inp.placeholder = `Player ${i+1}`;
+        inp.addEventListener('input', checkPlayerNames);
+        lbl.appendChild(inp);
+        playerInputsDiv.appendChild(lbl);
+        playerInputsDiv.appendChild(document.createElement('br'));
+      }
+    }
+  });
+
+  function checkPlayerNames() {
+    const inputs = playerInputsDiv.querySelectorAll('input[type="text"]');
+    const allFilled = Array.from(inputs).every(i => i.value.trim().length > 0);
+    startGameBtn.disabled = !allFilled;
+  }
+
+  startGameBtn.addEventListener('click', () => {
+    const inputs = playerInputsDiv.querySelectorAll('input[type="text"]');
+    players = Array.from(inputs).map(i => i.value.trim());
+    currentGame = { players, rounds: [] };
+    startGameBtn.disabled = true;
+    playerCountSelect.disabled = true;
+    document.getElementById('newgameSetup').style.display = 'none';
+    roundEntryDiv.style.display = 'block';
+    buildRoundInputs();
+  });
+
+  // ===== Build score inputs + minus controls + ATU radios =====
+  function buildRoundInputs() {
+    scoreInputsDiv.innerHTML = '';
+    atuSelectionDiv.innerHTML = '';
+
+    players.forEach((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'score-row';
+
+      const lbl = document.createElement('label');
+      lbl.textContent = `${p} score: `;
+      row.appendChild(lbl);
+
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.inputMode = 'decimal';     // show numeric/comma keypad where applicable
+      inp.pattern = "-?[0-9]*";      // integers only (hint), optional minus
+      inp.name = `score_${i}`;
+      inp.required = true;
+      inp.placeholder = "0 or -5";
+      inp.value = "0";
+      inp.className = 'score-input';
+      row.appendChild(inp);
+
+      const btnSign = document.createElement('button');
+      btnSign.type = 'button'; btnSign.className = 'mini-btn'; btnSign.textContent = '±';
+      btnSign.title = 'Toggle sign';
+      btnSign.onclick = () => {
+        const v = sanitizeInt(inp.value);
+        if (v === null) { inp.value = '0'; return; }
+        inp.value = (v === 0 ? 0 : -v).toString();
+      };
+      row.appendChild(btnSign);
+
+      const btnMinus5 = document.createElement('button');
+      btnMinus5.type = 'button'; btnMinus5.className = 'mini-btn'; btnMinus5.textContent = '−5';
+      btnMinus5.title = 'Decrease by 5';
+      btnMinus5.onclick = () => nudge(inp, -5);
+      row.appendChild(btnMinus5);
+
+      const btnPlus5 = document.createElement('button');
+      btnPlus5.type = 'button'; btnPlus5.className = 'mini-btn'; btnPlus5.textContent = '+5';
+      btnPlus5.title = 'Increase by 5';
+      btnPlus5.onclick = () => nudge(inp, +5);
+      row.appendChild(btnPlus5);
+
+      scoreInputsDiv.appendChild(row);
+      scoreInputsDiv.appendChild(document.createElement('br'));
+    });
+
+    // ATU radios
+    const atuTitle = document.createElement('strong');
+    atuTitle.textContent = 'Select Atu Player:';
+    atuSelectionDiv.appendChild(atuTitle);
+    atuSelectionDiv.appendChild(document.createElement('br'));
+
+    players.forEach((p) => {
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'atuPlayer';
+      radio.value = p;
+      const rlabel = document.createElement('label');
+      rlabel.textContent = p;
+      rlabel.prepend(radio);
+      atuSelectionDiv.appendChild(rlabel);
+      atuSelectionDiv.appendChild(document.createElement('br'));
+    });
+
+    const noneRadio = document.createElement('input');
+    noneRadio.type = 'radio';
+    noneRadio.name = 'atuPlayer';
+    noneRadio.value = 'none';
+    noneRadio.checked = true;
+    const noneLabel = document.createElement('label');
+    noneLabel.textContent = 'None';
+    noneLabel.prepend(noneRadio);
+    atuSelectionDiv.appendChild(noneLabel);
+    atuSelectionDiv.appendChild(document.createElement('br'));
+
+    function sanitizeInt(raw) {
+      if (raw == null) return 0;
+      const s = String(raw).trim();
+      if (s === '' || s === '-' || s === '+') return 0;
+      if (s.includes('.') || /-?\d+,\d+/.test(s)) return null; // reject decimals
+      const n = parseInt(s.replaceAll(',', ''), 10);
+      return Number.isFinite(n) ? n : null;
+    }
+    function nudge(inpEl, delta) {
+      const v = sanitizeInt(inpEl.value);
+      const n = (v === null ? 0 : v) + delta;
+      inpEl.value = n.toString();
+    }
+  }
+
+  // ===== Submit round (stores in memory ONLY) =====
+  roundForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(roundForm);
+    const scores = [];
+    const atuPlayer = formData.get('atuPlayer');
+    const jocDublu = document.getElementById('jocDublu').checked;
+
+    // Validate integer and multiple of 5
+    for (let i = 0; i < players.length; i++) {
+      const raw = (formData.get(`score_${i}`) || "").trim();
+      if (raw.includes('.') || /-?\d+,\d+/.test(raw)) {
+        alert(`Score for ${players[i]} must be an integer (no decimals).`);
+        return;
+      }
+      const base = parseInt(raw.replaceAll(',', ''), 10);
+      if (Number.isNaN(base)) {
+        alert(`Score for ${players[i]} is not valid.`);
+        return;
+      }
+      if (base % 5 !== 0) {
+        alert(`Score for ${players[i]} must be a multiple of 5. You entered: ${base}`);
+        return;
+      }
+    }
+
+    for (let i = 0; i < players.length; i++) {
+      let score = parseInt((formData.get(`score_${i}`) || "0").replaceAll(',', ''), 10);
+      if (jocDublu) score *= 2;
+      let atuMark = 'N';
+      if (atuPlayer === players[i]) { atuMark = 'Y'; score += 50; }
+      else if (atuPlayer === 'none') { atuMark = '-'; }
+      scores.push({ player: players[i], score, atu: atuMark });
+    }
+
+    // Keep in-memory last round
+    if (!currentGame) currentGame = { players, rounds: [] };
+    currentGame.rounds.push(scores);
+
+    // Prompt next step
+    modal.style.display = 'flex';
+  });
+
+  // ===== Modal actions =====
+  newRoundBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    roundForm.reset();
+    buildRoundInputs();
+    document.getElementById('jocDublu').checked = false;
+  });
+
+  finishGameBtn.addEventListener('click', async () => {
+    modal.style.display = 'none';
+
+    if (!currentGame || !currentGame.rounds.length) {
+      alert('No rounds recorded for this game.');
+      return;
+    }
+
+    // Compute totals per player across all rounds
+    const totalsMap = new Map(players.map(p => [p, 0]));
+    for (const round of currentGame.rounds) {
+      for (const entry of round) {
+        totalsMap.set(entry.player, (totalsMap.get(entry.player) || 0) + entry.score);
+      }
+    }
+    const totals = players.map(p => ({ player: p, total: totalsMap.get(p) || 0 }));
+
+    // Persist a single game record (totals only)
+    try {
+      const res = await fetch(`${apiBase}/game`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ players, totals, roundsCount: currentGame.rounds.length })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data.success) throw new Error('Save failed');
+    } catch (err) {
+      console.error(err);
+      alert('Failed to save finished game.');
+      return;
+    }
+
+    // Show last game (with totals)
+    showLastGame(totals);
+
+    // Refresh leaderboard + aggregates
+    leaderboardContent.innerHTML = 'Loading...';
+    aggregateContent.innerHTML = 'Loading...';
+    await Promise.all([loadLeaderboard(), loadAggregate()]);
+
+    // Reset UI for a new game
+    document.getElementById('newgameSetup').style.display = 'block';
+    roundEntryDiv.style.display = 'none';
+    playerCountSelect.disabled = false;
+    startGameBtn.disabled = true;
+    playerInputsDiv.innerHTML = '';
+    playerCountSelect.value = "";
+    currentGame = null;
+    players = [];
+  });
+
+  // ===== Last game display =====
+  function showLastGame(totals) {
+    if (!totals) { lastGameContent.textContent = 'No finished game yet.'; return; }
+    const totalsRows = totals.map(t => `<tr><td>${t.player}</td><td>${t.total}</td></tr>`).join('');
+    const totalsTable = `<h3>Game Totals</h3>
+      <table><thead><tr><th>Player</th><th>Total</th></tr></thead><tbody>${totalsRows}</tbody></table>`;
+    lastGameContent.innerHTML = totalsTable;
+  }
+
+  // ===== Leaderboard (games only) =====
+  async function loadLeaderboard() {
+    try {
+      let res = await fetch(`${apiBase}/leaderboard/grouped`);
+      if (res.status === 404) {
+        const flat = await (await fetch(`${apiBase}/leaderboard`)).json();
+        renderGamesFlat(flat);
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const groups = await res.json();
+      renderGamesGrouped(groups);
+    } catch (e) {
+      console.error(e);
+      leaderboardContent.textContent = 'Failed to load leaderboard.';
+    }
+  }
+
+  function renderGamesGrouped(groups) {
+    if (!Array.isArray(groups) || groups.length === 0) {
+      leaderboardContent.textContent = 'No games saved yet.';
+      return;
+    }
+    let html = '';
+    for (const g of groups) {
+      html += `<h3 class="date-header">${g.date}</h3>`;
+      for (const game of g.games) {
+        const when = game.ts ? new Date(game.ts).toLocaleString() : '';
+        html += `<h4 class="round-header">Game ${game.gameId} <small class="muted">${when}</small></h4>`;
+        html += renderTotalsTable(game.totals);
+        if (Number.isInteger(game.roundsCount)) {
+          html += `<small class="muted">Rounds: ${game.roundsCount}</small>`;
+        }
+      }
+    }
+    leaderboardContent.innerHTML = html;
+  }
+
+  function renderGamesFlat(games) {
+    if (!Array.isArray(games) || games.length === 0) {
+      leaderboardContent.textContent = 'No games saved yet.';
+      return;
+    }
+    let html = '';
+    for (const game of games) {
+      const when = game.ts ? new Date(game.ts).toLocaleString() : '';
+      html += `<h3 class="date-header">${game.date}</h3>`;
+      html += `<h4 class="round-header">Game ${game.gameId} <small class="muted">${when}</small></h4>`;
+      html += renderTotalsTable(game.totals);
+      if (Number.isInteger(game.roundsCount)) {
+        html += `<small class="muted">Rounds: ${game.roundsCount}</small>`;
+      }
+    }
+    leaderboardContent.innerHTML = html;
+  }
+
+  function renderTotalsTable(totals) {
+    const rows = (totals || []).map(t => `<tr><td>${t.player}</td><td>${t.total}</td></tr>`).join('');
+    return `<table><thead><tr><th>Player</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  // ===== All-time aggregate =====
+  async function loadAggregate() {
+    try {
+      const res = await fetch(`${apiBase}/leaderboard/aggregate`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      renderAggregate(data);
+    } catch (e) {
+      console.error(e);
+      aggregateContent.textContent = 'Failed to load all-time totals.';
+    }
+  }
+
+  function renderAggregate(data) {
+    if (!data || !Array.isArray(data.players) || data.players.length === 0) {
+      aggregateContent.textContent = 'No games saved yet.';
+      return;
+    }
+    const rows = data.players.map(p =>
+      `<tr><td>${p.player}</td><td>${p.total}</td><td>${p.gamesAppeared}</td></tr>`
+    ).join('');
+    aggregateContent.innerHTML = `
+      <table>
+        <thead><tr><th>Player</th><th>All-time Total</th><th>Games Played</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <small class="muted">Games counted: ${data.gamesCount}</small>
+    `;
+  }
+
+  // ===== Clear leaderboard (password-protected) =====
+  clearLeaderboardBtn.addEventListener('click', async () => {
+    const pwd = prompt('Enter password to clear leaderboard:');
+    if (pwd == null) return; // cancelled
+    try {
+      const res = await fetch(`${apiBase}/leaderboard/clear`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pwd })
+      });
+      if (res.status === 401) {
+        alert('Wrong password.');
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data.success) throw new Error('Operation failed');
+      // Refresh UI
+      lastGameContent.textContent = 'No finished game yet.';
+      aggregateContent.innerHTML = 'Loading...';
+      leaderboardContent.innerHTML = 'Loading...';
+      await Promise.all([loadAggregate(), loadLeaderboard()]);
+      alert('Leaderboard cleared.');
+    } catch (e) {
+      console.error(e);
+      alert('Failed to clear leaderboard.');
+    }
+  });
+
+  // Init: load both blocks on page load
+  await Promise.all([loadAggregate(), loadLeaderboard()]);
+})();
+</script>
+
+</body>
+</html>
